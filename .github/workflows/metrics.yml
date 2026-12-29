@@ -1,0 +1,64 @@
+name: Refresh profile metrics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    if: github.repository == 'danimohamed/danimohamed' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            assets
+
+      - name: Read public repository languages and the contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p inputs assets
+          gh api '/users/danimohamed/repos?type=owner&per_page=100' --paginate \
+            --jq '.[] | select(.private == false) | (.language // "Unknown")' > inputs/languages.txt
+          gh api graphql -f 'query=query {
+            user(login:"danimohamed") {
+              contributionsCollection {
+                contributionCalendar { weeks { contributionDays { date contributionCount color } } }
+              }
+            }
+          }' --jq '.data.user.contributionsCollection.contributionCalendar.weeks' > inputs/weeks.json
+
+      - name: Render with the lowlighter/metrics isocalendar plugin
+        env:
+          METRICS_REV: 366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lowlighter/metrics/$METRICS_REV/source/plugins/isocalendar/index.mjs" -o inputs/isocalendar.mjs
+          echo "e8b346f344e9aaa03408b4c8675b76b16156d6b3d6b4d7dbaa5b22cfea3f16b6  inputs/isocalendar.mjs" | sha256sum --check
+          node .github/metrics.mjs
+
+      - name: Publish the SVG only when it changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file=assets/metrics.svg
+          old=$(git rev-parse --verify "HEAD:$file" 2>/dev/null || true)
+          if [[ "$(git hash-object "$file")" == "$old" ]]; then
+            echo "Profile metrics are current."
+            exit 0
+          fi
+          jq -n --arg sha "$old" --arg content "$(base64 -w0 "$file")" \
+            '{message:"Update public profile metrics", content:$content, branch:"master"}
+             + (if $sha == "" then {} else {sha:$sha} end)' |
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq '.commit.html_url'
