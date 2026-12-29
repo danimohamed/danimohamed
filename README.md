@@ -11,16 +11,28 @@
 
 ## Selected projects
 
-| Project | Implementation |
-| :--- | :--- |
-| **[Smart Home](https://github.com/danimohamed/tp24-conteneurisation-spring-angular)** <br> `Angular` | The [Angular client](https://github.com/danimohamed/tp24-conteneurisation-spring-angular/blob/main/smartHome-front/src/app/controller/service/appareils.service.ts) sends device updates to a [Spring Boot API](https://github.com/danimohamed/tp24-conteneurisation-spring-angular/blob/main/Smart_Home_back/src/main/java/com/example/appareil/cotroller/AppareilController.java) that stores each change in MySQL. |
-| **[AquaSmart](https://github.com/danimohamed/AquaSmart)** <br> `Java 21` | Our team combined [five Spring Boot APIs](https://github.com/danimohamed/AquaSmart#software-architecture) and Python to forecast water demand one hour ahead. [30-second demo](https://github.com/danimohamed/AquaSmart#30-second-demo) |
-| **[SmartParkinGo](https://github.com/danimohamed/smartparkingo)** <br> `Flutter` | The [Java booking service](https://github.com/danimohamed/smartparkingo/blob/main/Backend/src/main/java/org/example/smartparking/service/impl/ReservationServiceImpl.java) checks for overlapping reservations, calculates parking fees and issues QR codes for entry. |
+### [SmartParkinGo](https://github.com/danimohamed/smartparkingo) · Parking reservations
 
-## Java in practice
+Drivers book a parking space in Flutter and present a QR code at the gate. The [Java and Spring Boot service](https://github.com/danimohamed/smartparkingo/blob/main/Backend/src/main/java/org/example/smartparking/service/impl/ReservationServiceImpl.java) checks for overlapping bookings, calculates the fee and issues a QR code for active reservations.
 
-- **[Room booking](https://github.com/danimohamed/capstone-jpa-reservation-salles)** · 168 JUnit tests cover booking rules, caching and [concurrent updates with Hibernate](https://github.com/danimohamed/capstone-jpa-reservation-salles/blob/main/src/test/java/com/example/test/VerrouillageOptimisteTest.java).
-- **[Hotel API](https://github.com/danimohamed/etude-cas-hotel-api)** · One reservation service exposes REST, SOAP, GraphQL and gRPC. The [benchmark](https://github.com/danimohamed/etude-cas-hotel-api/blob/main/benchmark_apis.py) compares the first three.
-- **[Continuous delivery](https://github.com/danimohamed/tp32-jenkins-cicd-microservices)** · A [Jenkins pipeline](https://github.com/danimohamed/tp32-jenkins-cicd-microservices/blob/main/Jenkinsfile) builds, checks and deploys two Spring Boot services with SonarQube and Docker Compose.
+[Booking tests](https://github.com/danimohamed/smartparkingo/blob/main/Backend/src/test/java/org/example/smartparking/service/impl/ReservationServiceImplTest.java) · [QR code service](https://github.com/danimohamed/smartparkingo/blob/main/Backend/src/main/java/org/example/smartparking/service/ReservationQrService.java) · [Source code](https://github.com/danimohamed/smartparkingo)
+
+### [Daniox](https://daniox.tech/) · AI chat and model routing
+
+I built Daniox so developers can switch AI models without rewriting their client. [Daniox Chat](https://chat.daniox.tech/) is a workspace for conversations. The developer API supports OpenAI-compatible chat completions, scoped API keys and token usage tracking.
+
+<p align="center">
+  <a href="docs/daniox.md"><img src="assets/daniox-routing.png" width="57%" alt="Daniox routing illustration showing one selected model among three options"></a>
+  <a href="https://daniox.tech/"><img src="assets/daniox-site.jpg" width="40.5%" alt="Screenshot of the live Daniox homepage with Chat and API entry points"></a>
+</p>
+
+**How a request travels through Daniox** · A caller can name a model or send `daniox-auto`. Auto uses the task, context limits, estimated cost and model availability to choose an eligible model.
+
+<picture>
+  <source media="(max-width: 620px)" srcset="assets/daniox-architecture-compact.svg">
+  <img src="assets/daniox-architecture.svg" width="100%" alt="The Daniox gateway checks the API key and limits, routes the request to a named model or uses Auto, records usage and returns JSON or a stream.">
+</picture>
+
+[Explore the architecture](docs/daniox.md) · [API quickstart](https://daniox.tech/#demo) · [Model catalog](https://daniox.tech/#models)
 
 <sub>Calendar by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> · Language counts use GitHub’s primary language for each public repository. <a href=".github/metrics.mjs">View source</a></sub>
