@@ -41,6 +41,11 @@ const result = await isocalendar({
 
 assert(selected.size >= 180 && selected.size <= 187, 'Incomplete contribution history')
 const contributions = [...selected.values()].reduce((a, b) => a + b, 0)
+const dates = [...selected.keys()].sort()
+const start = new Date(dates[0])
+const end = new Date(dates.at(-1))
+const format = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+const range = format.formatRange(start, end).replace(/\s+/g, ' ')
 const graph = result.svg.slice(result.svg.indexOf('<filter'), result.svg.lastIndexOf('</svg>'))
   .replace(/>\s+</g, '><').trim()
 assert.equal((graph.match(/<path /g) || []).length, 3 * selected.size)
@@ -48,7 +53,7 @@ assert(!/NaN|undefined|<script|<foreignObject|href=/i.test(graph))
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" viewBox="0 0 1000 272" role="img" aria-labelledby="title desc">
   <title id="title">Mohamed Dani · Full-stack developer</title>
-  <desc id="desc">Java, Spring Boot and Angular. ${java} of ${languages.length} public repositories use Java as their main language. ${contributions} contributions in the last six months.</desc>
+  <desc id="desc">Java, Spring Boot and Angular. ${java} of ${languages.length} public repositories use Java as their main language. ${contributions} contributions, ${range}.</desc>
   <defs>
     <linearGradient id="canvas" x2="1" y2=".4">
       <stop stop-color="#0c1628"/><stop offset=".54" stop-color="#10233a"/><stop offset="1" stop-color="#103643"/>
@@ -79,7 +84,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" v
       <text x="343" y="237"><tspan fill="#f4faff" font-weight="700">${distinct}</tspan> languages</text>
     </g>
     <g transform="translate(578 4) scale(1.34)" stroke="#0e283a" stroke-width=".095" stroke-linejoin="round">${graph}</g>
-    <text x="752" y="237" font-size="17" text-anchor="middle" fill="#c3dbea"><tspan fill="#78f0d6" font-weight="700">${contributions}</tspan> contributions · Last 6 months</text>
+    <text x="752" y="237" font-size="17" text-anchor="middle" fill="#c3dbea"><tspan fill="#78f0d6" font-weight="700">${contributions}</tspan> contributions · ${range}</text>
   </g>
 </svg>\n`
 writeFileSync('assets/metrics.svg', svg)
