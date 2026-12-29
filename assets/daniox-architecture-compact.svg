@@ -1,30 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 648" width="536" height="648" role="img" aria-labelledby="title desc">
-<title id="title">Daniox chat completions API</title>
-<desc id="desc">The application sends one request to the Daniox gateway. After access checks, an explicit model ID or the Auto policy selects a model. Daniox records usage and returns JSON or a stream to the application.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 742" width="536" height="742" role="img" aria-labelledby="title desc">
+<title id="title">How I serve open-source LLMs through Daniox</title>
+<desc id="desc">I deploy models on inference providers. My gateway routes requests, enforces key permissions and tracks usage. The Daniox API makes those models available to coding tools, agent harnesses, workflows and apps.</desc>
 <defs>
-<linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#0b1525"/><stop offset="1" stop-color="#0c2033"/></linearGradient>
-<marker id="forward" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="14" refX="9.5" refY="7"><path fill="#55e2c4" d="M0 0l10 7-10 7z"/></marker>
-<marker id="return" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="14" refX="9.5" refY="7"><path fill="#92baff" d="M0 0l10 7-10 7z"/></marker>
+<linearGradient id="bg" x2="1" y2=".36"><stop stop-color="#0a1525"/><stop offset="1" stop-color="#0c2033"/></linearGradient>
+<linearGradient id="gateway" x2="0" y2="1"><stop stop-color="#1a3861"/><stop offset="1" stop-color="#122743"/></linearGradient>
+<marker id="tip" orient="auto" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="14" refX="10" refY="7"><path fill="#4ccbbd" d="M0 1l10 6-10 6z"/></marker>
 </defs>
 <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
-<rect x="0" y="0" width="536" height="648" rx="20" fill="url(#bg)" stroke="none" stroke-width="1.5"/>
-<rect x="28" y="21" width="70" height="31" rx="8" fill="#113e42" stroke="none" stroke-width="1.5"/>
-<text x="63" y="43" text-anchor="middle" fill="#55e2c4" font-size="18" font-weight="700" font-family="Consolas, monospace">POST</text>
-<text x="111" y="44" text-anchor="start" fill="#f0f7ff" font-size="21" font-weight="600" font-family="Consolas, monospace">/v1/chat/completions</text>
-<path d="M28 71H508" stroke="#30445b" stroke-width="1.3"/>
-<rect x="28" y="100" width="188" height="92" rx="14" fill="#142841" stroke="#35536e" stroke-width="1.5"/><text x="122" y="138" text-anchor="middle" fill="#f0f7ff" font-size="21" font-weight="700">Your server</text><text x="122" y="166" text-anchor="middle" fill="#b7cbdd" font-size="16" font-weight="400">SDK or HTTP</text>
-<rect x="273" y="100" width="235" height="92" rx="14" fill="#162f55" stroke="#4776bb" stroke-width="1.5"/><text x="390.5" y="138" text-anchor="middle" fill="#92baff" font-size="21" font-weight="700">API gateway</text><text x="390.5" y="166" text-anchor="middle" fill="#b7cbdd" font-size="16" font-weight="400">Key scope and limits</text>
-<rect x="28" y="256" width="230" height="92" rx="14" fill="#142841" stroke="#35536e" stroke-width="1.5"/><text x="143" y="294" text-anchor="middle" fill="#f0f7ff" font-size="21" font-weight="700">Explicit model ID</text><text x="143" y="322" text-anchor="middle" fill="#b7cbdd" font-size="16" font-weight="400">Use the requested model</text>
-<rect x="278" y="256" width="230" height="92" rx="14" fill="#103c42" stroke="#2d928c" stroke-width="1.5"/><text x="393" y="294" text-anchor="middle" fill="#55e2c4" font-size="21" font-weight="700" font-family="Consolas, monospace">daniox-auto</text><text x="393" y="322" text-anchor="middle" fill="#b7cbdd" font-size="16" font-weight="400">Select an eligible model</text>
-<rect x="147" y="409" width="242" height="92" rx="14" fill="#142841" stroke="#35536e" stroke-width="1.5"/><text x="268" y="447" text-anchor="middle" fill="#f0f7ff" font-size="21" font-weight="700">AI model</text><text x="268" y="475" text-anchor="middle" fill="#b7cbdd" font-size="16" font-weight="400">Generate a reply</text>
-<path d="M216 146H269" fill="none" stroke="#55e2c4" stroke-width="2.6" stroke-linecap="round" marker-end="url(#forward)"/>
-<path d="M390 192V212Q390 224 378 224H155Q143 224 143 236V252" fill="none" stroke="#55e2c4" stroke-width="2.6" stroke-linecap="round" marker-end="url(#forward)"/>
-<path d="M390 210V252" fill="none" stroke="#55e2c4" stroke-width="2.6" stroke-linecap="round" marker-end="url(#forward)"/>
-<path d="M143 348V365Q143 378 155 378H256Q268 378 268 390V405" fill="none" stroke="#55e2c4" stroke-width="2.6" stroke-linecap="round" marker-end="url(#forward)"/>
-<path d="M393 348V365Q393 378 381 378H280Q268 378 268 390" fill="none" stroke="#55e2c4" stroke-width="2.6" stroke-linecap="round"/>
-<path d="M268 501V540" fill="none" stroke="#92baff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#return)"/>
-<rect x="28" y="545" width="480" height="74" rx="12" fill="#152a47" stroke="#395989" stroke-width="1.5"/>
-<text x="268" y="575" text-anchor="middle" fill="#92baff" font-size="20" font-weight="700">Response to your server</text>
-<text x="268" y="601" text-anchor="middle" fill="#b7cbdd" font-size="17" font-weight="400">Daniox records usage and returns JSON or SSE</text>
+<rect x="0" y="0" width="536" height="742" rx="20" fill="url(#bg)" stroke="none" stroke-width="1.5"/>
+<g transform="translate(29 22) scale(1.083)" stroke="#5ce3c9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></g>
+<text x="68" y="43" text-anchor="start" fill="#5ce3c9" font-size="24" font-weight="700">Daniox</text>
+<text x="165" y="43" text-anchor="start" fill="#587695" font-size="24" font-weight="400">/</text>
+<text x="190" y="43" text-anchor="start" fill="#f4f8ff" font-size="20" font-weight="600">How I serve open-source LLMs</text>
+<path d="M28 69H508" stroke="#30465e" stroke-width="1.5"/>
+<rect x="28" y="90" width="229" height="119" rx="14" fill="#13283f" stroke="#31506c" stroke-width="1.5"/><g transform="translate(128.5 104) scale(1.167)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1M11 6.5h6M11 17.5h6"/></g><text x="142.5" y="158" text-anchor="middle" fill="#f4f8ff" font-size="23" font-weight="700">Provider A</text><text x="142.5" y="186" text-anchor="middle" fill="#c0d3e8" font-size="19" font-weight="400">Open-source LLMs</text>
+<rect x="279" y="90" width="229" height="119" rx="14" fill="#13283f" stroke="#31506c" stroke-width="1.5"/><g transform="translate(379.5 104) scale(1.167)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h1M6 17.5h1M11 6.5h6M11 17.5h6"/></g><text x="393.5" y="158" text-anchor="middle" fill="#f4f8ff" font-size="23" font-weight="700">Provider B</text><text x="393.5" y="186" text-anchor="middle" fill="#c0d3e8" font-size="19" font-weight="400">Open-source LLMs</text>
+<path d="M142 209V222Q142 230 150 230H386Q394 230 394 222V209" fill="none" stroke="#4ccbbd" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268 230V249" fill="none" stroke="#4ccbbd" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="28" y="253" width="480" height="90" rx="14" fill="url(#gateway)" stroke="#4b7ec3" stroke-width="1.5"/>
+<g transform="translate(143.5 270.5) scale(1.042)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><circle cx="4" cy="12" r="2.5"/><circle cx="20" cy="4" r="2.5"/><circle cx="20" cy="20" r="2.5"/><path d="M7 12h2c5 0 1-8 6-8h2M9 12c5 0 1 8 6 8h2"/></g>
+<text x="281" y="291" text-anchor="middle" fill="#f4f8ff" font-size="24" font-weight="700">Daniox gateway</text>
+<text x="268" y="321" text-anchor="middle" fill="#c0d3e8" font-size="18" font-weight="400">Model routing · Key permissions · Usage tracking</text>
+<path d="M268 343V373" fill="none" stroke="#4ccbbd" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="28" y="377" width="480" height="90" rx="14" fill="#0e373f" stroke="#278f85" stroke-width="1.5"/>
+<g transform="translate(173 394) scale(1.083)" stroke="#5ce3c9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="m7 6-5.5 6L7 18m10-12 5.5 6-5.5 6M14 3l-4 18"/></g>
+<text x="283" y="415" text-anchor="middle" fill="#5ce3c9" font-size="24" font-weight="700">Daniox API</text>
+<text x="268" y="446" text-anchor="middle" fill="#f4f8ff" font-size="19" font-weight="500">OpenAI-compatible Chat Completions</text>
+<path d="M268 467V497" fill="none" stroke="#4ccbbd" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect x="28" y="501" width="480" height="214" rx="14" fill="#13283f" stroke="#31506c" stroke-width="1.5"/>
+<path d="M268 513V703M44 608H492" stroke="#31506c" stroke-width="1.5"/>
+<g transform="translate(130.5 515) scale(1.000)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><rect x="1.5" y="3" width="21" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h4"/></g><text x="142.5" y="560" text-anchor="middle" fill="#f4f8ff" font-size="21" font-weight="700">Coding tools</text><text x="142.5" y="586" text-anchor="middle" fill="#c0d3e8" font-size="18" font-weight="400">Copilot · OpenCode</text>
+<g transform="translate(381.5 515) scale(1.000)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 3v4M10.5 3h3M8.5 12v2m7-2v2M1 12v4M23 12v4M10 17.5h4"/></g><text x="393.5" y="560" text-anchor="middle" fill="#f4f8ff" font-size="21" font-weight="700">Agent harnesses</text><text x="393.5" y="586" text-anchor="middle" fill="#c0d3e8" font-size="18" font-weight="400">Pi · Codex via MCP</text>
+<g transform="translate(130.5 627) scale(1.000)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/><path d="M6 10v6a2 2 0 0 0 2 2h6M14 6h2q2 0 2 2v2"/></g><text x="142.5" y="672" text-anchor="middle" fill="#f4f8ff" font-size="21" font-weight="700">Workflows</text><text x="142.5" y="698" text-anchor="middle" fill="#c0d3e8" font-size="18" font-weight="400">Harness · n8n</text>
+<g transform="translate(381.5 627) scale(1.000)" stroke="#91beff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 8h20M7 21h10M12 17v4"/></g><text x="393.5" y="672" text-anchor="middle" fill="#f4f8ff" font-size="21" font-weight="700">Applications</text><text x="393.5" y="698" text-anchor="middle" fill="#c0d3e8" font-size="18" font-weight="400">Web · Mobile · APIs</text>
 </g>
 </svg>

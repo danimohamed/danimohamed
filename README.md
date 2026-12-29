@@ -17,22 +17,26 @@ Drivers book a parking space in Flutter and present a QR code at the gate. The [
 
 [Booking tests](https://github.com/danimohamed/smartparkingo/blob/main/Backend/src/test/java/org/example/smartparking/service/impl/ReservationServiceImplTest.java) · [QR code service](https://github.com/danimohamed/smartparkingo/blob/main/Backend/src/main/java/org/example/smartparking/service/ReservationQrService.java) · [Source code](https://github.com/danimohamed/smartparkingo)
 
-### [Daniox](https://daniox.tech/) · AI chat and model routing
+### [Daniox](https://daniox.tech/) · Open-source LLMs for agents and apps
 
-I built Daniox so developers can switch AI models without rewriting their client. [Daniox Chat](https://chat.daniox.tech/) is a workspace for conversations. The developer API supports OpenAI-compatible chat completions, scoped API keys and token usage tracking.
+I deploy **open-source language models** across inference providers and serve them through **my own API gateway**. With the Daniox API, developers can switch models in their agents and apps by changing the `model` field. The API key and base URL stay the same.
 
 <p align="center">
   <a href="docs/daniox.md"><img src="assets/daniox-routing.png" width="57%" alt="Daniox routing illustration showing one selected model among three options"></a>
   <a href="https://daniox.tech/"><img src="assets/daniox-site.jpg" width="40.5%" alt="Screenshot of the live Daniox homepage with Chat and API entry points"></a>
 </p>
 
-**How a request travels through Daniox** · A caller can name a model or send `daniox-auto`. Auto uses the task, context limits, estimated cost and model availability to choose an eligible model.
-
 <picture>
   <source media="(max-width: 620px)" srcset="assets/daniox-architecture-compact.svg">
-  <img src="assets/daniox-architecture.svg" width="100%" alt="The Daniox gateway checks the API key and limits, routes the request to a named model or uses Auto, records usage and returns JSON or a stream.">
+  <img src="assets/daniox-architecture.svg" width="100%" alt="I deploy open-source LLMs with inference providers. My Daniox gateway routes requests and makes the models available through one API for coding tools, agents, workflows and apps.">
 </picture>
 
-[Explore the architecture](docs/daniox.md) · [API quickstart](https://daniox.tech/#demo) · [Model catalog](https://daniox.tech/#models)
+**Where developers can use the API**
+
+- **Coding tools and agents** · I built a VS Code extension for GitHub Copilot Chat. OpenCode, Cline and custom agent harnesses can use the OpenAI-compatible Chat Completions endpoint. Codex can call Daniox through a custom MCP tool.
+- **Web and mobile apps** · A [Spring Boot service](docs/daniox.md#a-support-dashboard-with-spring-boot-and-angular) can summarize support tickets for an Angular dashboard or a mobile app.
+- **Automation** · A Harness pipeline can draft release notes from a change list. An n8n workflow can classify incoming requests.
+
+[Explore the architecture](docs/daniox.md) · [Integration guide](docs/daniox.md#connecting-tools-and-agents) · [API quickstart](https://daniox.tech/#demo) · [Model catalog](https://daniox.tech/#models) · [Try Daniox Chat](https://chat.daniox.tech/)
 
 <sub>Calendar by <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> · Language counts use GitHub’s primary language for each public repository. <a href=".github/metrics.mjs">View source</a></sub>
