@@ -51,7 +51,9 @@ const graph = result.svg.slice(result.svg.indexOf('<filter'), result.svg.lastInd
 assert.equal((graph.match(/<path /g) || []).length, 3 * selected.size)
 assert(!/NaN|undefined|<script|<foreignObject|href=/i.test(graph))
 
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" viewBox="0 0 1000 272" role="img" aria-labelledby="title desc">
+function render({ width, height, center, top, scale, caption, font }) {
+  const left = Math.round(center - 130 * scale)
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
   <title id="title">Mohamed Dani · Full-stack developer</title>
   <desc id="desc">Java, Spring Boot and Angular. ${java} of ${languages.length} public repositories use Java as their main language. ${contributions} contributions, ${range}.</desc>
   <defs>
@@ -65,11 +67,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" v
       <circle cx="1" cy="1" r="1.1" fill="#9ad8e6" opacity=".16"/>
     </pattern>
     <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/></linearGradient>
-    <mask id="grid"><rect x="360" width="640" height="272" fill="url(#fade)"/></mask>
+    <mask id="grid"><rect x="${width - 640}" width="640" height="${height}" fill="url(#fade)"/></mask>
   </defs>
-  <rect width="1000" height="272" rx="20" fill="url(#canvas)"/>
-  <ellipse cx="770" cy="140" rx="280" ry="130" fill="url(#glow)"/>
-  <rect width="1000" height="272" rx="20" fill="url(#dots)" mask="url(#grid)"/>
+  <rect width="${width}" height="${height}" rx="20" fill="url(#canvas)"/>
+  <ellipse cx="${center}" cy="${top + 130}" rx="280" ry="130" fill="url(#glow)"/>
+  <rect width="${width}" height="${height}" rx="20" fill="url(#dots)" mask="url(#grid)"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
     <g stroke="#65ead0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
       <path d="M56 40l-8 7 8 7M73 40l8 7-8 7M68 36l-7 22"/>
@@ -78,14 +80,21 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" v
     <text x="45" y="127" font-size="64" font-weight="700" letter-spacing="-2.5" fill="#f8fafc">Mohamed Dani</text>
     <text x="48" y="170" font-size="26" font-weight="500" fill="#d0e4f6">Java<tspan dx="14" fill="#65ead0">·</tspan><tspan dx="14">Spring Boot</tspan><tspan dx="14" fill="#65ead0">·</tspan><tspan dx="14">Angular</tspan></text>
     <path d="M48 201h416" stroke="#38546c"/>
-    <g font-size="17" fill="#b2c7da">
+    <g font-size="${font}" fill="#b2c7da">
       <text x="48" y="237"><tspan fill="#f4faff" font-weight="700">${languages.length}</tspan> public repos</text>
       <text x="215" y="237"><tspan fill="#f4faff" font-weight="700">${java}</tspan> in Java</text>
       <text x="343" y="237"><tspan fill="#f4faff" font-weight="700">${distinct}</tspan> languages</text>
     </g>
-    <g transform="translate(578 4) scale(1.34)" stroke="#0e283a" stroke-width=".095" stroke-linejoin="round">${graph}</g>
-    <text x="752" y="237" font-size="17" text-anchor="middle" fill="#c3dbea"><tspan fill="#78f0d6" font-weight="700">${contributions}</tspan> contributions · ${range}</text>
+    <g transform="translate(${left} ${top}) scale(${scale})" stroke="#0e283a" stroke-width=".095" stroke-linejoin="round">${graph}</g>
+    <text x="${center}" y="${caption}" font-size="${font}" text-anchor="middle" fill="#c3dbea"><tspan fill="#78f0d6" font-weight="700">${contributions}</tspan> contributions · ${range}</text>
   </g>
 </svg>\n`
-writeFileSync('assets/metrics.svg', svg)
+}
+
+writeFileSync('assets/metrics.svg', render({
+  width: 1000, height: 272, center: 752, top: 4, scale: 1.34, caption: 237, font: 17
+}))
+writeFileSync('assets/metrics-compact.svg', render({
+  width: 536, height: 480, center: 268, top: 237, scale: 1.2, caption: 449, font: 19
+}))
 console.log({ repositories: languages.length, java, contributions, days: selected.size })

@@ -48,17 +48,16 @@ jobs:
           echo "e8b346f344e9aaa03408b4c8675b76b16156d6b3d6b4d7dbaa5b22cfea3f16b6  inputs/isocalendar.mjs" | sha256sum --check
           node .github/metrics.mjs
 
-      - name: Publish the SVG only when it changes
+      - name: Publish both layouts together when they change
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          file=assets/metrics.svg
-          old=$(git rev-parse --verify "HEAD:$file" 2>/dev/null || true)
-          if [[ "$(git hash-object "$file")" == "$old" ]]; then
+          git add -- assets/metrics.svg assets/metrics-compact.svg
+          if git diff --cached --quiet; then
             echo "Profile metrics are current."
             exit 0
           fi
-          jq -n --arg sha "$old" --arg content "$(base64 -w0 "$file")" \
-            '{message:"Update public profile metrics", content:$content, branch:"master"}
-             + (if $sha == "" then {} else {sha:$sha} end)' |
-            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$file" --input - --jq '.commit.html_url'
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update public profile metrics'
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:master

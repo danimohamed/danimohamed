@@ -15,7 +15,7 @@
     <mask id="grid"><rect x="360" width="640" height="272" fill="url(#fade)"/></mask>
   </defs>
   <rect width="1000" height="272" rx="20" fill="url(#canvas)"/>
-  <ellipse cx="770" cy="140" rx="280" ry="130" fill="url(#glow)"/>
+  <ellipse cx="752" cy="134" rx="280" ry="130" fill="url(#glow)"/>
   <rect width="1000" height="272" rx="20" fill="url(#dots)" mask="url(#grid)"/>
   <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif">
     <g stroke="#65ead0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
