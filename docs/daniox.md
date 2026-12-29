@@ -1,6 +1,6 @@
 # Daniox · How a chat request reaches a model
 
-[Live platform](https://daniox.tech/) · [Chat](https://chat.daniox.tech/) · [Model catalog](https://daniox.tech/#models) · [Back to my profile](../README.md)
+[Live platform](https://daniox.tech/) · [Chat](https://chat.daniox.tech/) · [Model catalog](https://daniox.tech/#models) · [Back to my profile](https://github.com/danimohamed#selected-projects)
 
 I wanted a developer to be able to change models by editing one field in a request. Daniox keeps the chat completions endpoint, authentication and response format consistent across supported models.
 
@@ -49,7 +49,7 @@ This example asks for a short summary of a support ticket. It shows a request bo
 | Set `"model": "daniox-smart"` | The same client requests Daniox Smart directly, subject to key permissions and availability. |
 | Set `"stream": true` | A supported model can return the answer incrementally. |
 
-For a non-streaming response, the application reads the answer from `choices[0].message.content`. For a streaming response, it collects the content deltas as they arrive.
+With `stream` set to `false`, the application reads `choices[0].message.content`. For this example, a possible answer is “The customer received the parcel on time but reported a missing charging cable.” With streaming enabled, the application collects the content deltas as they arrive.
 
 **Why the first token matters.** If a model is unavailable, Auto may retry or choose another eligible route before the stream starts. Once a user has seen part of the answer, switching models could produce an inconsistent continuation. Clients should handle interruptions after streaming begins.
 
